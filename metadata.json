@@ -1,0 +1,6 @@
+{
+  "name": "Travelerspapua.com — Wisata Raja Ampat",
+  "description": "Open Trip dan Private Trip Raja Ampat bersama Travelerspapua.com. Eksplorasi Piaynemo, Wayag, Misool, Arborek, dan Phinisi Liveaboard dengan pemandu lokal berpengalaman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

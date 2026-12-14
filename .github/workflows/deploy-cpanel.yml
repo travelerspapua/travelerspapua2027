@@ -4,12 +4,13 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil kode dari GitHub
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -18,12 +19,12 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install & Build produksi
+      - name: Install & Build production files
         run: |
           npm ci
           npm run build
 
-      - name: Upload folder dist ke cPanel
+      - name: Upload dist ke cPanel Flaz Cloud via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -31,3 +32,6 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
           server-dir: ./
+          exclude: |
+            **/.git*
+            **/config.local.php
