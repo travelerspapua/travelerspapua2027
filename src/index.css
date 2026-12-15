@@ -117,3 +117,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

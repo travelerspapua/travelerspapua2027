@@ -174,21 +174,21 @@ export function TripModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 grid grid-cols-1 lg:grid-cols-12">
+      <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 grid grid-cols-1 lg:grid-cols-12">
         <button
           type="button"
           onClick={onClose}
           aria-label={ui.tripModal.closeLabel}
-          className="absolute top-4 right-4 z-20 inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high cursor-pointer"
+          className="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high cursor-pointer"
         >
-          <X className="w-5 h-5" aria-hidden="true" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {/* Left Column: Detail, Itinerary, Included & Excluded */}
         <div className="lg:col-span-7 flex flex-col">
-          <div className="relative h-56 sm:h-64 w-full overflow-hidden shrink-0">
+          <div className="relative h-36 sm:h-44 w-full overflow-hidden shrink-0">
             <ResilientImage
               src={displayPkg.imageUrl}
               alt={displayPkg.imageAlt}
@@ -196,9 +196,9 @@ export function TripModal({
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-dark-surface-container via-dark-surface/40 to-transparent" />
-            <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 pr-14">
+            <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-12">
               <span
-                className={`px-3 py-1 rounded-full font-label text-label-sm ${
+                className={`px-2.5 py-0.5 rounded-full font-label text-[11px] sm:text-label-sm ${
                   isPrivate
                     ? 'bg-dark-primary text-dark-on-primary'
                     : 'bg-accent text-on-accent'
@@ -206,18 +206,18 @@ export function TripModal({
               >
                 {isPrivate ? ui.sections.privateTrip : ui.sections.openTrip}
               </span>
-              <span className="px-3 py-1 rounded-full bg-dark-surface/85 border border-dark-outline-variant/60 backdrop-blur-md font-mono text-label-sm text-dark-on-surface tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-dark-surface/85 border border-dark-outline-variant/60 backdrop-blur-md font-mono text-[11px] sm:text-label-sm text-dark-on-surface tabular-nums">
                 {displayPkg.duration} · {formatIdr(displayPkg.priceIdr)} / {formatUnit(displayPkg.priceUnit)}
               </span>
             </div>
           </div>
 
-          <div className="p-gutter-lg flex flex-col gap-gutter-md">
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-label-sm text-dark-primary">
+          <div className="p-4 sm:p-gutter-lg flex flex-col gap-3.5">
+            <div className="flex flex-col gap-0.5">
+              <span className="font-mono text-[12px] sm:text-label-sm text-dark-primary">
                 {destName} · {formatMsg(ui.tripModal.maxParticipants, { n: displayPkg.maxParticipants })}
               </span>
-              <h2 id="modal-trip-title" className="font-headline text-headline-sm text-dark-on-surface">
+              <h2 id="modal-trip-title" className="font-headline text-[19px] sm:text-headline-sm text-dark-on-surface">
                 {displayPkg.name}
               </h2>
               <p className="font-body text-body-sm text-dark-on-surface-variant">
@@ -226,14 +226,14 @@ export function TripModal({
             </div>
 
             {/* Itinerary */}
-            <div className="flex flex-col gap-gutter-xs">
-              <h3 className="font-label text-label-lg text-dark-on-surface">
+            <div className="flex flex-col gap-1.5">
+              <h3 className="font-label text-label-sm sm:text-label-lg text-dark-on-surface">
                 {ui.tripModal.itineraryTitle}
               </h3>
-              <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
+              <ul className="flex flex-col gap-1.5 font-body text-body-sm text-dark-on-surface-variant">
                 {displayPkg.itinerary.map((item, idx) => (
-                  <li key={`${item.day}-${idx}`} className="flex items-start gap-3">
-                    <span className="font-mono text-label-sm text-accent shrink-0 min-w-14 pt-0.5">
+                  <li key={`${item.day}-${idx}`} className="flex items-start gap-2.5">
+                    <span className="font-mono text-[12px] sm:text-label-sm text-accent shrink-0 min-w-12 pt-0.5">
                       {item.day}
                     </span>
                     <span>{item.description}</span>
@@ -243,8 +243,8 @@ export function TripModal({
             </div>
 
             {/* Termasuk & Tidak Termasuk */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-2 border-t border-dark-outline-variant/40">
-              <div className="flex flex-col gap-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-dark-outline-variant/40">
+              <div className="flex flex-col gap-1">
                 <h4 className="font-label text-label-sm text-dark-primary">
                   {ui.tripModal.includedTitle}
                 </h4>
@@ -257,7 +257,7 @@ export function TripModal({
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1">
                 <h4 className="font-label text-label-sm text-dark-secondary">
                   {ui.tripModal.excludedTitle}
                 </h4>
@@ -277,7 +277,7 @@ export function TripModal({
               {displayPkg.facilities.map((fac, idx) => (
                 <span
                   key={`${fac}-${idx}`}
-                  className="px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60 font-label text-label-sm text-dark-on-surface-variant"
+                  className="px-2.5 py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60 font-label text-[11px] sm:text-label-sm text-dark-on-surface-variant"
                 >
                   {fac}
                 </span>
@@ -287,7 +287,7 @@ export function TripModal({
         </div>
 
         {/* Right Column: Capacity-Safe Booking Form */}
-        <div className="lg:col-span-5 bg-dark-surface-container-low/95 border-t lg:border-t-0 lg:border-l border-dark-outline-variant/50 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div className="lg:col-span-5 bg-dark-surface-container-low/95 border-t lg:border-t-0 lg:border-l border-dark-outline-variant/50 p-4 sm:p-gutter-lg flex flex-col justify-between gap-3.5">
           {createdBooking ? (
             <div className="flex flex-col gap-gutter-md my-auto">
               <div className="rounded-xl bg-dark-surface-container border border-dark-primary/50 p-gutter-lg flex flex-col gap-gutter-sm">

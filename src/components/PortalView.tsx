@@ -210,30 +210,30 @@ export function PortalView({
   };
 
   return (
-    <section className="py-gutter-xl px-gutter-md lg:px-gutter-xl bg-dark-surface min-h-[85vh]">
-      <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+    <section className="py-5 sm:py-gutter-xl px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface min-h-[85vh]">
+      <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-gutter-lg">
         {/* Top Portal Header */}
-        <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-label-sm text-accent uppercase">
+        <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-4 sm:p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-gutter-md">
+          <div className="flex flex-col gap-1 min-w-0">
+            <span className="font-mono text-[11px] sm:text-label-sm text-accent uppercase">
               {roleLabel(currentUser.role)}
             </span>
-            <h1 className="font-headline text-headline-sm md:text-headline-lg text-dark-on-surface">
+            <h1 className="font-headline text-[20px] sm:text-headline-sm md:text-headline-lg text-dark-on-surface truncate">
               {formatMsg(pt.portal.greeting, { name: currentUser.name })}
             </h1>
-            <p className="font-body text-body-sm text-dark-on-surface-variant">
+            <p className="font-body text-body-sm text-dark-on-surface-variant break-all">
               {currentUser.email} · {currentUser.phone}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 print:hidden">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 print:hidden">
             {!isMysqlMode &&
               (['guest', 'partner', 'operator', 'admin'] as UserRole[]).map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => onSwitchRole(r)}
-                  className={`px-3 py-1.5 rounded-full font-label text-label-sm transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-label text-[12px] sm:text-label-sm transition-colors cursor-pointer ${
                     currentUser.role === r
                       ? 'bg-dark-primary text-dark-on-primary'
                       : 'bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary'
@@ -245,7 +245,7 @@ export function PortalView({
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-secondary hover:border-dark-secondary font-label text-label-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-secondary hover:border-dark-secondary font-label text-[12px] sm:text-label-sm cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{pt.portal.logout}</span>
@@ -255,9 +255,9 @@ export function PortalView({
 
         {/* GUEST / TAMU DASHBOARD */}
         {currentUser.role === 'guest' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-gutter-lg items-start">
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-4 sm:p-gutter-lg flex flex-col gap-3">
                 <h2 className="font-headline text-title-md text-dark-on-surface">
                   {pt.portal.guest.bookingsTitle}
                 </h2>

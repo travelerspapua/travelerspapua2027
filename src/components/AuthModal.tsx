@@ -239,14 +239,14 @@ export function AuthModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-gutter-xl flex flex-col gap-gutter-lg">
+      <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-4 sm:p-gutter-lg flex flex-col gap-4">
         <button
           type="button"
           onClick={onClose}
           aria-label={ui.authModal.closeLabel}
-          className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface cursor-pointer"
+          className="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

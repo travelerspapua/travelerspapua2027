@@ -37,9 +37,9 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-lg rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-gutter-xl flex flex-col gap-gutter-md">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-4 sm:p-gutter-lg flex flex-col gap-3.5">
         <button
           type="button"
           onClick={onClose}

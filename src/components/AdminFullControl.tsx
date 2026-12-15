@@ -323,9 +323,9 @@ export function AdminFullControl({
   };
 
   return (
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="flex flex-col gap-4 sm:gap-gutter-lg">
       {/* Admin Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap print:hidden">
         {(
           [
             { id: 'overview', label: pt.admin.tabs.overview },
@@ -340,7 +340,7 @@ export function AdminFullControl({
             key={tab.id}
             type="button"
             onClick={() => setAdminTab(tab.id)}
-            className={`px-4 py-2 rounded-full font-label text-label-sm transition-colors cursor-pointer whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-full font-label text-[12px] sm:text-label-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               adminTab === tab.id
                 ? 'bg-accent text-on-accent'
                 : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary'
@@ -353,37 +353,37 @@ export function AdminFullControl({
 
       {/* 1. OVERVIEW */}
       {adminTab === 'overview' && (
-        <div className="flex flex-col gap-gutter-lg">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg">
-              <span className="font-label text-label-sm text-dark-on-surface-variant">
+        <div className="flex flex-col gap-4 sm:gap-gutter-lg">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-gutter-md">
+            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-3.5 sm:p-gutter-md">
+              <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface-variant">
                 {pt.admin.overview.verifiedRevenue}
               </span>
-              <p className="font-mono text-headline-sm text-dark-primary tabular-nums mt-1">
+              <p className="font-mono text-[16px] sm:text-headline-sm text-dark-primary tabular-nums mt-1">
                 {formatIdr(financeMetrics.totalRevenue)}
               </p>
             </div>
-            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg">
-              <span className="font-label text-label-sm text-dark-on-surface-variant">
+            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-3.5 sm:p-gutter-md">
+              <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface-variant">
                 {pt.admin.overview.totalExpenses}
               </span>
-              <p className="font-mono text-headline-sm text-dark-secondary tabular-nums mt-1">
+              <p className="font-mono text-[16px] sm:text-headline-sm text-dark-secondary tabular-nums mt-1">
                 {formatIdr(financeMetrics.totalExpenses)}
               </p>
             </div>
-            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg">
-              <span className="font-label text-label-sm text-dark-on-surface-variant">
+            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-3.5 sm:p-gutter-md">
+              <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface-variant">
                 {pt.admin.overview.netProfit}
               </span>
-              <p className="font-mono text-headline-sm text-dark-on-surface tabular-nums mt-1">
+              <p className="font-mono text-[16px] sm:text-headline-sm text-dark-on-surface tabular-nums mt-1">
                 {formatIdr(financeMetrics.netProfit)}
               </p>
             </div>
-            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg">
-              <span className="font-label text-label-sm text-dark-on-surface-variant">
+            <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-3.5 sm:p-gutter-md">
+              <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface-variant">
                 {pt.admin.overview.totalPkgBooking}
               </span>
-              <p className="font-mono text-headline-sm text-accent tabular-nums mt-1">
+              <p className="font-mono text-[16px] sm:text-headline-sm text-accent tabular-nums mt-1">
                 {db.packages.length} {pt.admin.overview.pkgUnit} · {db.bookings.length}{' '}
                 {pt.admin.overview.bookingUnit}
               </p>
@@ -497,10 +497,10 @@ export function AdminFullControl({
                 return (
                   <div
                     key={pkg.id}
-                    className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-md flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between"
+                    className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-3.5 sm:p-gutter-md flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between"
                   >
-                    <div className="flex items-center gap-4">
-                      <div className="w-24 h-20 rounded-lg overflow-hidden shrink-0 border border-dark-outline-variant/50">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-16 h-14 sm:w-20 sm:h-16 rounded-lg overflow-hidden shrink-0 border border-dark-outline-variant/50">
                         <ResilientImage
                           src={pkg.imageUrl}
                           alt={pkg.imageAlt}
@@ -649,8 +649,8 @@ export function AdminFullControl({
                     key={dest.id}
                     className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/60 p-gutter-md flex items-center justify-between gap-3"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-14 h-12 rounded-lg overflow-hidden shrink-0">
                         <ResilientImage
                           src={dest.heroImage}
                           alt={locDest.name}
@@ -1949,9 +1949,9 @@ function PackageEditorModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-gutter-xl flex flex-col gap-gutter-md">
+      <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-4 sm:p-gutter-lg flex flex-col gap-3.5">
         <div className="flex items-center justify-between border-b border-dark-outline-variant/40 pb-3">
           <h3 className="font-headline text-headline-sm text-dark-on-surface">
             {pt.admin.pkgEditor.title}
@@ -1966,10 +1966,10 @@ function PackageEditorModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
           {/* Upload Foto Trip */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div className="sm:col-span-4 aspect-[4/3] rounded-lg overflow-hidden border border-dark-outline-variant/60">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div className="sm:col-span-4 h-28 sm:h-28 rounded-lg overflow-hidden border border-dark-outline-variant/60">
               <ResilientImage
                 src={pkg.imageUrl}
                 alt={pkg.name || pt.admin.pkgEditor.title}
@@ -2294,9 +2294,9 @@ function DestinationEditorModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-gutter-xl flex flex-col gap-4">
+      <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 p-4 sm:p-gutter-lg flex flex-col gap-3.5">
         <div className="flex items-center justify-between border-b border-dark-outline-variant/40 pb-3">
           <h3 className="font-headline text-headline-sm text-dark-on-surface">
             {pt.admin.destEditor.title}
@@ -2328,8 +2328,8 @@ function DestinationEditorModal({
           }}
           className="flex flex-col gap-3"
         >
-          <div className="flex items-center gap-4">
-            <div className="w-28 h-20 rounded-lg overflow-hidden shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-24 h-16 rounded-lg overflow-hidden shrink-0">
               <ResilientImage
                 src={dest.heroImage}
                 alt={dest.name}

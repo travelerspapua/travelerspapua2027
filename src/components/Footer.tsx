@@ -19,46 +19,46 @@ export function Footer({ settings, onNavigate, onOpenPrivacy }: FooterProps) {
   };
 
   return (
-    <footer className="bg-dark-surface-container-low border-t border-dark-outline-variant/40 py-gutter-xl px-gutter-md lg:px-gutter-xl print:hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+    <footer className="bg-dark-surface-container-low border-t border-dark-outline-variant/40 py-6 sm:py-gutter-xl px-4 sm:px-gutter-md lg:px-gutter-xl print:hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-gutter-xl">
         {/* Column 1: Navigation */}
-        <div className="flex flex-col gap-gutter-sm">
+        <div className="flex flex-col gap-2">
           <h3 className="font-title text-title-md text-dark-on-surface">
             {settings.brandName}.com
           </h3>
-          <nav className="flex flex-col gap-gutter-xs" aria-label={ui.nav.home}>
+          <nav className="flex flex-wrap md:flex-col gap-x-4 gap-y-1.5" aria-label={ui.nav.home}>
             <button
               type="button"
               onClick={() => handleNav('home')}
-              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer"
+              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer py-0.5"
             >
               {ui.nav.home}
             </button>
             <button
               type="button"
               onClick={() => handleNav('destinations')}
-              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer"
+              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer py-0.5"
             >
               {ui.footer.destLink}
             </button>
             <button
               type="button"
               onClick={() => handleNav('packages')}
-              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer"
+              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer py-0.5"
             >
               {ui.footer.packagesLink}
             </button>
             <button
               type="button"
               onClick={() => handleNav('gallery')}
-              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer"
+              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer py-0.5"
             >
               {ui.footer.galleryLink}
             </button>
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer"
+              className="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors cursor-pointer py-0.5"
             >
               {ui.footer.contactLink}
             </button>
@@ -66,8 +66,8 @@ export function Footer({ settings, onNavigate, onOpenPrivacy }: FooterProps) {
         </div>
 
         {/* Column 2: Hours & Trust */}
-        <div className="flex flex-col gap-gutter-md md:items-center md:text-center">
-          <div className="flex flex-col gap-gutter-xs">
+        <div className="flex flex-col gap-3 md:items-center md:text-center">
+          <div className="flex flex-col gap-1">
             <h3 className="font-title text-title-md text-dark-on-surface">
               {ui.footer.hoursTitle}
             </h3>
@@ -75,11 +75,11 @@ export function Footer({ settings, onNavigate, onOpenPrivacy }: FooterProps) {
               {localizeSetting('operationalHours', settings.operationalHours)}
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
-            <div className="flex items-center gap-2 px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant/60">
-              <BrandLogo className="w-7 h-7" />
+          <div className="flex flex-wrap items-center md:justify-center gap-2 pt-1">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant/60">
+              <BrandLogo className="w-6 h-6" />
               <div className="flex items-center">
-                <span className="font-display text-label-lg text-accent">
+                <span className="font-display text-label-sm text-accent">
                   {settings.brandName}
                 </span>
                 <span className="font-label text-label-sm text-dark-on-surface-variant">
@@ -87,9 +87,9 @@ export function Footer({ settings, onNavigate, onOpenPrivacy }: FooterProps) {
                 </span>
               </div>
             </div>
-            <div className="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant/60">
-              <ShieldCheck className="w-4 h-4 text-dark-primary shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm text-dark-on-surface whitespace-nowrap">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant/60">
+              <ShieldCheck className="w-3.5 h-3.5 text-dark-primary shrink-0" aria-hidden="true" />
+              <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface">
                 {localizeSetting('tagline', settings.tagline)}
               </span>
             </div>

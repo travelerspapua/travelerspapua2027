@@ -99,33 +99,33 @@ export function HomeView({
   return (
     <div className="flex flex-col">
       {/* 1. Hero Section */}
-      <section className="relative -mt-20 pt-28 pb-section px-gutter-md lg:px-gutter-xl min-h-screen flex items-center overflow-hidden">
+      <section className="relative -mt-16 pt-20 sm:pt-24 pb-7 sm:pb-10 px-3.5 sm:px-gutter-md lg:px-gutter-xl min-h-[380px] sm:min-h-[450px] lg:min-h-[500px] flex items-center overflow-hidden">
         <ResilientImage
           src={settings.heroImageUrl || HERO_IMAGE.url}
           alt={HERO_IMAGE.alt}
           fallbackTitle={localizeSetting('heroHeadline', settings.heroHeadline)}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-dark-surface/95 via-dark-surface/65 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-dark-surface to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-dark-surface/95 via-dark-surface/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-dark-surface to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full py-gutter-xl">
-          <article className="w-full max-w-xl rounded-xl bg-dark-surface-container/70 border border-dark-outline-variant/60 backdrop-blur-md p-gutter-xl flex flex-col gap-gutter-lg">
-            <header className="flex flex-col gap-gutter-sm">
-              <h1 className="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+        <div className="relative z-10 max-w-7xl mx-auto w-full py-4 sm:py-6">
+          <article className="w-full max-w-lg rounded-xl bg-dark-surface-container/75 border border-dark-outline-variant/60 backdrop-blur-md p-4 sm:p-gutter-lg flex flex-col gap-3 sm:gap-4">
+            <header className="flex flex-col gap-1.5">
+              <h1 className="font-display text-[26px] leading-[32px] sm:text-[36px] sm:leading-[42px] lg:text-[42px] lg:leading-[48px] font-bold tracking-tight text-dark-on-surface text-balance">
                 {localizeSetting('heroHeadline', settings.heroHeadline)}
               </h1>
             </header>
 
-            <p className="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+            <p className="font-body text-body-sm sm:text-body-md text-dark-on-surface-variant text-pretty max-w-prose">
               {localizeSetting('heroDescription', settings.heroDescription)}
             </p>
 
-            <footer className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <footer className="flex flex-wrap items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate('packages')}
-                className="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-xl rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary active:scale-95 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 sm:px-6 rounded-full bg-accent text-on-accent font-label text-label-sm sm:text-label-lg transition-colors duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <span>{ui.hero.bookBtn}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onNavigate('destinations')}
-                className="inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-lg transition-colors duration-150 hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-10 sm:h-11 px-4 sm:px-5 rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-sm sm:text-label-lg transition-colors duration-150 hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary whitespace-nowrap cursor-pointer"
               >
                 <Compass className="w-4 h-4 text-dark-primary" aria-hidden="true" />
                 <span>{ui.hero.exploreBtn}</span>
@@ -144,34 +144,34 @@ export function HomeView({
       </section>
 
       {/* 2. Destinasi Unggulan (4 Wilayah Utama) */}
-      <section className="py-section px-gutter-md lg:px-gutter-xl bg-dark-surface">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-sm max-w-2xl">
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+      <section className="py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface">
+        <div className="max-w-7xl mx-auto flex flex-col gap-5 sm:gap-gutter-lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-gutter-md">
+            <div className="flex flex-col gap-1.5 max-w-2xl">
+              <h2 className="font-headline text-[22px] leading-[28px] sm:text-headline-lg text-dark-on-surface text-balance">
                 {ui.sections.featuredDestinations}
               </h2>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              <p className="font-body text-body-sm sm:text-body-md text-dark-on-surface-variant text-pretty">
                 {ui.sections.featuredDestinationsSub}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('destinations')}
-              className="self-start md:self-auto inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+              className="self-start md:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{ui.sections.allFourRegions}</span>
-              <ArrowRight className="w-4 h-4 text-accent" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-gutter-md items-stretch">
             {destinations.map((rawDest) => {
               const dest = localizeDestination(rawDest);
               return (
                 <article
                   key={dest.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 min-h-80 transition-colors duration-300 hover:border-dark-primary/60"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 h-40 sm:h-48 lg:h-52 transition-colors duration-300 hover:border-dark-primary/60"
                 >
                   <ResilientImage
                     src={dest.heroImage}
@@ -179,25 +179,25 @@ export function HomeView({
                     fallbackTitle={dest.name}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="relative z-10 p-gutter-md">
-                    <span className="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 border border-dark-outline-variant/50 backdrop-blur-md font-mono text-label-sm text-dark-primary">
+                  <div className="relative z-10 p-2 sm:p-3">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-dark-surface/80 border border-dark-outline-variant/50 backdrop-blur-md font-mono text-[10px] sm:text-label-sm text-dark-primary">
                       {dest.attractions.length} {ui.sections.attractionsCount}
                     </span>
                   </div>
-                  <div className="relative z-10 mt-auto p-gutter-md bg-gradient-to-t from-dark-surface via-dark-surface/90 to-transparent pt-gutter-xl flex flex-col gap-gutter-xs">
-                    <h3 className="font-title text-title-md text-dark-on-surface">
+                  <div className="relative z-10 mt-auto p-2.5 sm:p-3.5 bg-gradient-to-t from-dark-surface via-dark-surface/90 to-transparent pt-8 flex flex-col gap-0.5 sm:gap-1">
+                    <h3 className="font-title text-[14px] leading-[18px] sm:text-title-md text-dark-on-surface line-clamp-1">
                       {dest.name}
                     </h3>
-                    <p className="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">
+                    <p className="hidden sm:line-clamp-1 font-body text-body-sm text-dark-on-surface-variant">
                       {dest.subtitle}
                     </p>
                     <button
                       type="button"
                       onClick={() => onSelectDestinationForPackages(dest.id)}
-                      className="mt-2 self-start inline-flex items-center gap-1.5 text-label-sm font-label text-accent hover:text-dark-secondary transition-colors cursor-pointer"
+                      className="mt-0.5 self-start inline-flex items-center gap-1 text-[11px] sm:text-label-sm font-label text-accent hover:text-dark-secondary transition-colors cursor-pointer"
                     >
                       <span>{ui.sections.viewPackages}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
                     </button>
                   </div>
                 </article>
@@ -208,21 +208,21 @@ export function HomeView({
       </section>
 
       {/* 3. Paket Trip Populer */}
-      <section id="packages" className="py-section px-gutter-md lg:px-gutter-xl bg-dark-surface-container-low/40 border-y border-dark-outline-variant/30">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-md max-w-2xl">
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+      <section id="packages" className="py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface-container-low/40 border-y border-dark-outline-variant/30">
+        <div className="max-w-7xl mx-auto flex flex-col gap-5 sm:gap-gutter-lg">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-gutter-md">
+            <div className="flex flex-col gap-1.5 max-w-2xl">
+              <h2 className="font-headline text-[22px] leading-[28px] sm:text-headline-lg text-dark-on-surface text-balance">
                 {ui.sections.popularPackages}
               </h2>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              <p className="font-body text-body-sm sm:text-body-md text-dark-on-surface-variant text-pretty">
                 {ui.sections.popularPackagesSub}
               </p>
             </div>
 
             {/* Category Filter Pills */}
             <div
-              className="flex flex-wrap items-center gap-gutter-sm shrink-0"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap shrink-0"
               role="tablist"
               aria-label={ui.sections.popularPackages}
             >
@@ -233,7 +233,7 @@ export function HomeView({
                   role="tab"
                   aria-selected={packageFilter === tab.id}
                   onClick={() => setPackageFilter(tab.id)}
-                  className={`px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-label text-[12px] sm:text-label-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     packageFilter === tab.id
                       ? 'bg-accent text-on-accent'
                       : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary'
@@ -246,7 +246,7 @@ export function HomeView({
           </div>
 
           {/* 12 Raja Ampat Package Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-gutter-md items-stretch">
             {filteredPackages.map((rawPkg) => {
               const pkg = localizePackage(rawPkg);
               const rawDest = destinations.find((d) => d.id === rawPkg.destinationId);
@@ -259,7 +259,7 @@ export function HomeView({
               return (
                 <article
                   key={pkg.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 min-h-80 transition-colors duration-300 hover:border-dark-primary/60"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 min-h-[220px] sm:min-h-[240px] transition-colors duration-300 hover:border-dark-primary/60"
                 >
                   <ResilientImage
                     src={pkg.imageUrl}
@@ -267,9 +267,9 @@ export function HomeView({
                     fallbackTitle={pkg.name}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="relative z-10 w-full flex items-center justify-between gap-gutter-sm p-gutter-md">
+                  <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-1.5 p-2.5 sm:p-3">
                     <span
-                      className={`inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ${
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full font-label text-[11px] whitespace-nowrap ${
                         isPrivate
                           ? 'bg-dark-primary text-dark-on-primary'
                           : 'bg-accent text-on-accent'
@@ -277,21 +277,21 @@ export function HomeView({
                     >
                       {isPrivate ? ui.sections.privateTrip : ui.sections.openTrip}
                     </span>
-                    <span className="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface/85 border border-dark-outline-variant/50 backdrop-blur-md font-mono text-mono-md text-dark-on-surface tabular-nums whitespace-nowrap">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-dark-surface/85 border border-dark-outline-variant/50 backdrop-blur-md font-mono text-[11px] text-dark-on-surface tabular-nums whitespace-nowrap">
                       {pkg.duration} / {formatIdr(pkg.priceIdr).replace('Rp', 'Rp ').replace(',00', '')}
                     </span>
                   </div>
 
-                  <div className="relative z-10 mt-auto w-full p-gutter-md bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent pt-gutter-xl flex flex-col gap-gutter-sm">
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-2 text-body-sm text-dark-primary">
-                        <span>{destLabel}</span>
+                  <div className="relative z-10 mt-auto w-full p-3 sm:p-3.5 bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent pt-10 flex flex-col gap-2">
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex items-center gap-1.5 text-[11px] sm:text-body-sm text-dark-primary">
+                        <span className="truncate">{destLabel}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">
+                        <span className="tabular-nums whitespace-nowrap">
                           {formatMsg(ui.sections.quotaLeft, { n: seatsLeft })}
                         </span>
                       </div>
-                      <h3 className="font-title text-title-md text-dark-on-surface">
+                      <h3 className="font-title text-[15px] leading-[20px] sm:text-title-md text-dark-on-surface line-clamp-1">
                         {pkg.name}
                       </h3>
                       <p className="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">
@@ -299,18 +299,18 @@ export function HomeView({
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-gutter-sm pt-1">
+                    <div className="flex items-center gap-1.5 pt-0.5">
                       <button
                         type="button"
                         onClick={() => onOpenPackageModal(rawPkg)}
-                        className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-full bg-accent text-on-accent font-label text-label-sm hover:bg-dark-secondary transition-colors cursor-pointer whitespace-nowrap"
+                        className="flex-1 inline-flex items-center justify-center px-2.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-[12px] sm:text-label-sm hover:bg-dark-secondary transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {ui.sections.bookNow}
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenPackageModal(rawPkg)}
-                        className="inline-flex items-center justify-center px-3 py-2 rounded-full bg-dark-surface-container-high/90 border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center justify-center px-2.5 py-1.5 rounded-full bg-dark-surface-container-high/90 border border-dark-outline-variant text-dark-on-surface font-label text-[12px] sm:text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {ui.sections.packageDetail}
                       </button>
@@ -324,28 +324,28 @@ export function HomeView({
       </section>
 
       {/* 4. INTI LAYANAN DAMPIER & Keunggulan Layanan */}
-      <section className="py-section px-gutter-md lg:px-gutter-xl bg-dark-surface">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-          <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-xl lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-              <span className="font-mono text-label-sm text-accent tracking-wider uppercase">
+      <section className="py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-4 sm:p-gutter-lg lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-gutter-lg items-center">
+            <div className="lg:col-span-6 flex flex-col gap-2.5 sm:gap-3">
+              <span className="font-mono text-[11px] sm:text-label-sm text-accent tracking-wider uppercase">
                 {ui.dampier.badge}
               </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+              <h2 className="font-headline text-[22px] leading-[28px] sm:text-headline-lg text-dark-on-surface text-balance">
                 {localizeSetting('dampierTitle', settings.dampierTitle)}
               </h2>
-              <p className="font-title text-title-md text-dark-primary text-pretty">
+              <p className="font-title text-body-md sm:text-title-md text-dark-primary text-pretty">
                 “{localizeSetting('dampierQuote', settings.dampierQuote)}”
               </p>
-              <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              <p className="font-body text-body-sm sm:text-body-md text-dark-on-surface-variant text-pretty">
                 {localizeSetting('dampierServiceConcept', settings.dampierServiceConcept)}
               </p>
-              <div className="pt-gutter-xs flex flex-wrap items-center gap-gutter-sm">
+              <div className="pt-1 flex flex-wrap items-center gap-2">
                 <a
                   href={settings.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-sm hover:bg-dark-secondary transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-sm hover:bg-dark-secondary transition-colors whitespace-nowrap"
                 >
                   <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{ui.dampier.watchYoutube}</span>
@@ -353,26 +353,26 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>{ui.dampier.consultBtn}</span>
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div className="lg:col-span-6 grid grid-cols-2 gap-2.5 sm:gap-gutter-sm">
               {servicePillars.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs"
+                    className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/50 p-3 sm:p-gutter-md flex flex-col gap-1"
                   >
-                    <Icon className="w-5 h-5 text-accent" aria-hidden="true" />
-                    <h3 className="font-title text-body-lg font-semibold text-dark-on-surface">
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-accent" aria-hidden="true" />
+                    <h3 className="font-title text-[13px] sm:text-body-md font-semibold text-dark-on-surface">
                       {pillar.title}
                     </h3>
-                    <p className="font-body text-body-sm text-dark-on-surface-variant">
+                    <p className="font-body text-[11px] sm:text-body-sm text-dark-on-surface-variant">
                       {pillar.description}
                     </p>
                   </div>
@@ -384,29 +384,29 @@ export function HomeView({
       </section>
 
       {/* 5. Testimoni Wisatawan */}
-      <section className="py-section px-gutter-md lg:px-gutter-xl bg-dark-surface-container-low/40 border-t border-dark-outline-variant/30">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-sm max-w-2xl">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+      <section className="py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface-container-low/40 border-t border-dark-outline-variant/30">
+        <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-gutter-lg">
+          <div className="flex flex-col gap-1 max-w-2xl">
+            <h2 className="font-headline text-[22px] leading-[28px] sm:text-headline-lg text-dark-on-surface text-balance">
               {ui.sections.testimonialsTitle}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-gutter-md items-stretch">
             {testimonials.map((rawItem) => {
               const item = localizeTestimonial(rawItem);
               return (
                 <article
                   key={item.id}
-                  className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                  className="rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-4 sm:p-gutter-md flex flex-col justify-between gap-3"
                 >
-                  <div className="flex flex-col gap-gutter-sm">
-                    <Quote className="w-6 h-6 text-accent/80" aria-hidden="true" />
-                    <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  <div className="flex flex-col gap-2">
+                    <Quote className="w-5 h-5 text-accent/80" aria-hidden="true" />
+                    <p className="font-body text-body-sm sm:text-body-md text-dark-on-surface-variant text-pretty">
                       “{item.quote}”
                     </p>
                   </div>
-                  <div className="border-t border-dark-outline-variant/40 pt-gutter-sm flex flex-col gap-0.5">
+                  <div className="border-t border-dark-outline-variant/40 pt-2 flex flex-col gap-0.5">
                     <span className="font-title text-body-md font-semibold text-dark-on-surface">
                       {item.name}
                     </span>
@@ -424,23 +424,23 @@ export function HomeView({
       </section>
 
       {/* 6. Preview Galeri Foto */}
-      <section className="py-section px-gutter-md lg:px-gutter-xl bg-dark-surface">
-        <div className="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+      <section className="py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl bg-dark-surface">
+        <div className="max-w-7xl mx-auto flex flex-col gap-4 sm:gap-gutter-lg">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+            <h2 className="font-headline text-[22px] leading-[28px] sm:text-headline-lg text-dark-on-surface text-balance">
               {ui.sections.galleryPreviewTitle}
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('gallery')}
-              className="self-start sm:self-auto inline-flex items-center gap-2 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{ui.sections.openFullGallery}</span>
-              <ArrowRight className="w-4 h-4 text-accent" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-gutter-sm">
             {gallery.slice(0, 4).map((rawItem) => {
               const item = localizeGalleryItem(rawItem);
               return (
@@ -448,7 +448,7 @@ export function HomeView({
                   key={item.id}
                   type="button"
                   onClick={() => onOpenLightbox(rawItem)}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+                  className="group relative h-28 sm:h-36 overflow-hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
                 >
                   <ResilientImage
                     src={item.imageUrl}
@@ -456,8 +456,8 @@ export function HomeView({
                     fallbackTitle={item.title}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-transparent text-left">
-                    <span className="font-label text-label-sm text-dark-on-surface block truncate">
+                  <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-dark-surface via-dark-surface/80 to-transparent text-left">
+                    <span className="font-label text-[11px] sm:text-label-sm text-dark-on-surface block truncate">
                       {item.title}
                     </span>
                   </div>

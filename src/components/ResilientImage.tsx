@@ -11,7 +11,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle,
+  fallbackTitle: _fallbackTitle,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -24,10 +24,10 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-ocean-mid via-ocean-deep to-dark-surface text-dark-on-surface-variant p-6 ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-ocean-mid/80 via-ocean-deep to-dark-surface text-dark-on-surface-variant p-3 ${className}`}
       >
         <svg
-          className="w-14 h-14 text-dark-primary/40 mb-2"
+          className="w-8 h-8 sm:w-10 sm:h-10 text-dark-primary/35 shrink-0"
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -39,7 +39,7 @@ export function ResilientImage({
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <circle cx="46" cy="16" r="4" fill="#F16522" fillOpacity="0.65" />
+          <circle cx="46" cy="16" r="4" fill="#F16522" fillOpacity="0.6" />
           <path
             d="M6 50C14 47 22 53 32 50C42 47 50 53 58 50"
             stroke="currentColor"
@@ -47,11 +47,6 @@ export function ResilientImage({
             strokeLinecap="round"
           />
         </svg>
-        {fallbackTitle && (
-          <span className="font-title text-body-sm text-dark-on-surface-variant/80 text-center">
-            {fallbackTitle}
-          </span>
-        )}
       </div>
     );
   }

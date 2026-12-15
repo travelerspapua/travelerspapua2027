@@ -117,7 +117,7 @@ export function InquirySection({
   return (
     <section
       id="inquiry-form"
-      className="relative py-section px-gutter-md lg:px-gutter-xl overflow-hidden"
+      className="relative py-7 sm:py-11 px-3.5 sm:px-gutter-md lg:px-gutter-xl overflow-hidden"
     >
       <ResilientImage
         src={settings?.inquiryImageUrl || INQUIRY_BACKDROP_IMAGE.url}
@@ -125,20 +125,20 @@ export function InquirySection({
         fallbackTitle={headingTitle}
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-dark-surface via-dark-surface/70 to-dark-surface/95" />
+      <div className="absolute inset-0 bg-gradient-to-b from-dark-surface via-dark-surface/75 to-dark-surface/95" />
 
-      <div className="relative z-10 max-w-xl mx-auto">
-        <article className="rounded-xl bg-dark-surface-container/75 border border-dark-outline-variant/60 backdrop-blur-md p-gutter-xl flex flex-col gap-gutter-lg">
-          <header className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-headline-sm text-dark-on-surface">
+      <div className="relative z-10 max-w-lg mx-auto">
+        <article className="rounded-xl bg-dark-surface-container/80 border border-dark-outline-variant/60 backdrop-blur-md p-4 sm:p-gutter-lg flex flex-col gap-3.5 sm:gap-4">
+          <header className="flex flex-col gap-1">
+            <h2 className="font-headline text-[20px] leading-[26px] sm:text-headline-sm text-dark-on-surface">
               {headingTitle}
             </h2>
             <p className="font-body text-body-sm text-dark-on-surface-variant text-balance">
               {headingSubtitle}
             </p>
             {selectedCourse && (
-              <div className="pt-gutter-xs">
-                <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-primary">
+              <div className="pt-1">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-primary">
                   <Sailboat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{formatMsg(ui.inquiry.selectedPkg, { name: selectedCourse })}</span>
                   <button
@@ -154,8 +154,8 @@ export function InquirySection({
             )}
           </header>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
-            <label className="flex flex-col gap-gutter-xs w-full">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
+            <label className="flex flex-col gap-1 w-full">
               <span className="font-label text-label-sm text-dark-on-surface-variant">
                 {ui.inquiry.nameLabel}
               </span>
@@ -167,11 +167,11 @@ export function InquirySection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={ui.authModal.fullNamePlaceholder}
-                className="w-full rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                className="w-full rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant px-gutter-md py-2 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
               />
             </label>
 
-            <label className="flex flex-col gap-gutter-xs w-full">
+            <label className="flex flex-col gap-1 w-full">
               <span className="font-label text-label-sm text-dark-on-surface-variant">
                 {ui.inquiry.phoneLabel}
               </span>
@@ -189,12 +189,12 @@ export function InquirySection({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+62 812-3456-7890"
-                  className="w-full rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant ps-10 pe-gutter-md py-gutter-sm font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                  className="w-full rounded-full bg-dark-surface-container-low/80 border border-dark-outline-variant ps-10 pe-gutter-md py-2 font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
                 />
               </div>
             </label>
 
-            <label className="flex items-center gap-gutter-sm cursor-pointer pt-gutter-xs">
+            <label className="flex items-center gap-gutter-sm cursor-pointer pt-0.5">
               <input
                 id="lead-consent"
                 type="checkbox"
@@ -207,19 +207,19 @@ export function InquirySection({
               </span>
             </label>
 
-            <div className="flex items-center gap-gutter-sm pt-gutter-xs">
+            <div className="flex items-center gap-2 pt-0.5">
               <button
                 type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-gutter-sm h-12 px-gutter-lg rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary active:scale-95 cursor-pointer whitespace-nowrap"
+                className="flex-1 inline-flex items-center justify-center gap-2 h-10 sm:h-11 px-gutter-lg rounded-full bg-accent text-on-accent font-label text-label-sm sm:text-label-lg transition-colors duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <span>{ui.inquiry.submitBtn}</span>
               </button>
               <button
                 type="submit"
                 aria-label={ui.inquiry.submitBtn}
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent text-on-accent transition-transform duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-accent text-on-accent transition-transform duration-150 hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary cursor-pointer shrink-0"
               >
-                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               </button>
             </div>
 

@@ -1159,7 +1159,7 @@ export default function App() {
 
   return (
     <LanguageProvider language={language} setLanguage={setLanguage}>
-    <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">
+    <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface overflow-x-clip">
       <Header
         activePage={activePage}
         onNavigate={setActivePage}

@@ -97,13 +97,13 @@ export function ETicketModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-gutter-md bg-dark-surface/85 backdrop-blur-md"
     >
-      <div className="relative w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 overflow-hidden print:bg-white print:text-slate-900 print:border-slate-300">
-        <div className="p-gutter-lg border-b border-dark-outline-variant/50 flex items-center justify-between gap-4 print:hidden">
+      <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-xl bg-dark-surface-container border border-dark-outline-variant/70 print:bg-white print:text-slate-900 print:border-slate-300 print:max-h-none print:overflow-visible">
+        <div className="p-3.5 sm:p-gutter-md border-b border-dark-outline-variant/50 flex items-center justify-between gap-3 print:hidden">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-dark-primary" aria-hidden="true" />
-            <h2 id="eticket-title" className="font-headline text-title-md text-dark-on-surface">
+            <ShieldCheck className="w-5 h-5 text-dark-primary shrink-0" aria-hidden="true" />
+            <h2 id="eticket-title" className="font-headline text-[16px] sm:text-title-md text-dark-on-surface">
               {ui.eTicket.title}
             </h2>
           </div>
@@ -111,7 +111,7 @@ export function ETicketModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-sm hover:bg-dark-secondary cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm hover:bg-dark-secondary cursor-pointer"
             >
               <Printer className="w-4 h-4" aria-hidden="true" />
               <span>{ui.eTicket.printBtn}</span>
@@ -128,16 +128,16 @@ export function ETicketModal({
         </div>
 
         {/* Ticket Body */}
-        <div className="p-gutter-xl flex flex-col gap-gutter-lg">
+        <div className="p-4 sm:p-gutter-lg flex flex-col gap-4">
           {/* Ticket Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-dark-outline-variant/40 pb-gutter-md">
-            <div className="flex items-center gap-3">
-              <BrandLogo className="w-11 h-11" />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-dark-outline-variant/40 pb-3">
+            <div className="flex items-center gap-2.5">
+              <BrandLogo className="w-9 h-9 sm:w-10 sm:h-10" />
               <div>
                 <p className="font-display text-title-md text-dark-on-surface print:text-slate-900">
                   {settings.brandName}.com
                 </p>
-                <p className="font-label text-label-sm text-dark-primary print:text-sky-700">
+                <p className="font-label text-[12px] sm:text-label-sm text-dark-primary print:text-sky-700">
                   {localizeSetting('tagline', settings.tagline)}
                 </p>
               </div>
@@ -147,15 +147,15 @@ export function ETicketModal({
               <span className="font-label text-label-sm text-dark-on-surface-variant print:text-slate-500 block">
                 {ui.eTicket.officialCode}
               </span>
-              <span className="font-mono text-headline-sm text-accent font-bold tabular-nums">
+              <span className="font-mono text-[20px] sm:text-headline-sm text-accent font-bold tabular-nums">
                 {booking.bookingCode}
               </span>
             </div>
           </div>
 
           {/* Details + QR Code */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
-            <div className="sm:col-span-8 grid grid-cols-2 gap-gutter-md text-body-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div className="sm:col-span-8 grid grid-cols-2 gap-3 text-body-sm">
               <div>
                 <span className="text-dark-on-surface-variant print:text-slate-500 block">
                   {ui.eTicket.guestName}
@@ -215,10 +215,10 @@ export function ETicketModal({
             </div>
 
             {/* Scannable QR Code SVG */}
-            <div className="sm:col-span-4 flex flex-col items-center justify-center p-4 rounded-xl bg-white border border-slate-200">
+            <div className="sm:col-span-4 flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-slate-200">
               <svg
                 viewBox={`0 0 ${qrMatrix.length} ${qrMatrix.length}`}
-                className="w-32 h-32"
+                className="w-24 h-24 sm:w-28 sm:h-28"
                 role="img"
                 aria-label={`QR ${booking.bookingCode}`}
               >
